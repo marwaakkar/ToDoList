@@ -1,75 +1,71 @@
-
 import { useState, useEffect } from 'react'
-import { loadTasks, saveTasks } from '../utils/storage.js'
+import { api } from '../utils/api.js'
 
 export function useTasks(userId) {
   const [tasks, setTasks] = useState([])
-  const [loadedUserId, setLoadedUserId] = useState(null)
+  const [owner, setOwner] = useState(userId)
 
-  // Charger les tâches du compte connecté
+  // Connexion ou déconnexion : on repart d'une liste vide
+  if (owner !== userId) {
+    setOwner(userId)
+    setTasks([])
+  }
+
+  // Connecté : les tâches viennent de la base de données
   useEffect(() => {
-    if (!userId) {
-      setTasks([])
-      setLoadedUserId(null)
-      return
+    if (!userId) return
+
+    let ignore = false
+
+    api('/tasks')
+      .then((data) => {
+        if (!ignore) setTasks(data.tasks)
+      })
+      .catch((error) => window.alert(error.message))
+
+    return () => {
+      ignore = true
     }
-
-    const savedTasks = loadTasks(userId)
-
-    setTasks(savedTasks)
-    setLoadedUserId(userId)
   }, [userId])
 
-  // Sauvegarder les tâches du compte connecté
-  useEffect(() => {
-    if (!userId || loadedUserId !== userId) return
-
-    saveTasks(userId, tasks)
-  }, [tasks, userId, loadedUserId])
-
-  // Ajouter une tâche (visiteur ou utilisateur connecté)
-  const addTask = (data) => {
-    setTasks((current) => [
-      ...current,
-      { ...data, id: Date.now() },
-    ])
+  // Invité : la tâche reste en mémoire, elle disparaît à l'actualisation
+  const addTask = async (data) => {
+    try {
+      const task = userId
+        ? (await api('/tasks', { method: 'POST', body: data })).task
+        : { ...data, id: Date.now() }
+      setTasks((current) => [...current, task])
+    } catch (error) {
+      window.alert(error.message)
+    }
   }
 
-  // Modifier une tâche
-  const updateTask = (updated) => {
-    setTasks((current) =>
-      current.map((task) =>
-        task.id === updated.id ? updated : task
-      )
-    )
+  const updateTask = async (updated) => {
+    try {
+      const task = userId
+        ? (await api(`/tasks/${updated.id}`, { method: 'PUT', body: updated })).task
+        : updated
+      setTasks((current) => current.map((t) => (t.id === task.id ? task : t)))
+    } catch (error) {
+      window.alert(error.message)
+    }
   }
 
-  // Supprimer une tâche
-  const deleteTask = (id) => {
-    setTasks((current) =>
-      current.filter((task) => task.id !== id)
-    )
+  const deleteTask = async (id) => {
+    try {
+      if (userId) await api(`/tasks/${id}`, { method: 'DELETE' })
+      setTasks((current) => current.filter((t) => t.id !== id))
+    } catch (error) {
+      window.alert(error.message)
+    }
   }
 
-  // Terminer ou réactiver une tâche
   const toggleTask = (id) => {
-    setTasks((current) =>
-      current.map((task) =>
-        task.id === id
-          ? {
-              ...task,
-              status: task.status === 'done' ? 'todo' : 'done',
-            }
-          : task
-      )
-    )
+    const task = tasks.find((t) => t.id === id)
+    if (task) {
+      updateTask({ ...task, status: task.status === 'done' ? 'todo' : 'done' })
+    }
   }
 
-  return {
-    tasks,
-    addTask,
-    updateTask,
-    deleteTask,
-    toggleTask,
-  }
+  return { tasks, addTask, updateTask, deleteTask, toggleTask }
 }
