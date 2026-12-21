@@ -15,8 +15,7 @@ function Dashboard({ tasks: visibleTasks, allTasks: tasks, actions, toolbar }) {
   const stats = [
     { label: 'Total', value: total, icon: ListTodo, tone: 'slate' },
     { label: 'Terminées', value: completed, icon: CircleCheckBig, tone: 'success' },
-    { label: 'En cours', value: total - completed, icon: Clock, tone: 'mauve' },
-    { label: 'En retard', value: overdue, icon: TriangleAlert, tone: 'danger' },
+    { label: 'En cours', value: tasks.filter((task) => task.status === 'in-progress' && !isOverdue(task)).length, icon: Clock, tone: 'mauve' },    { label: 'En retard', value: overdue, icon: TriangleAlert, tone: 'danger' },
     { label: "Aujourd'hui", value: dueToday, icon: CalendarDays, tone: 'navy' },
   ]
 

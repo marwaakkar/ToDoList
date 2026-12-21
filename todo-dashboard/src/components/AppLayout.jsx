@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Routes, Route, Navigate } from 'react-router'
 import Sidebar from './Sidebar.jsx'
 import Navbar from './Navbar.jsx'
@@ -30,9 +30,20 @@ function AppLayout() {
     toggleTask,
   } = useTasks(user?.id)
 
+  const [message, setMessage] = useState('')
+
+useEffect(() => {
+  if (!message) return
+  const minuteur = setTimeout(() => setMessage(''), 3000)
+  return () => clearTimeout(minuteur)
+}, [message])
+
+const handleDelete = async (id) => {
+  if (await deleteTask(id)) setMessage('Tâche supprimée avec succès')
+}
   const actions = {
     onEdit: setFormTask,
-    onDelete: deleteTask,
+    onDelete: handleDelete,
     onToggle: toggleTask,
   }
 
@@ -143,6 +154,7 @@ function AppLayout() {
           onClose={() => setFormTask(null)}
         />
       )}
+      {message && <div className="toast" role="status">{message}</div>}
     </div>
   )
 }

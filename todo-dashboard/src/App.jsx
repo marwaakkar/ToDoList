@@ -9,7 +9,7 @@ function App() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/*" element={<ProtectedRoute><AppLayout /></ProtectedRoute>} />
+      <Route path="/*" element={<AppLayout />} />
     </Routes>
   )
 }

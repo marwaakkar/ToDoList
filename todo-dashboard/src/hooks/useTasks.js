@@ -52,20 +52,28 @@ export function useTasks(userId) {
   }
 
   const deleteTask = async (id) => {
-    try {
-      if (userId) await api(`/tasks/${id}`, { method: 'DELETE' })
-      setTasks((current) => current.filter((t) => t.id !== id))
-    } catch (error) {
-      window.alert(error.message)
-    }
+  try {
+    if (userId) await api(`/tasks/${id}`, { method: 'DELETE' })
+    setTasks((current) => current.filter((t) => t.id !== id))
+    return true
+  } catch (error) {
+    window.alert(error.message)
+    return false
+  }
+}
+
+ const toggleTask = (id) => {
+  const task = tasks.find((t) => t.id === id)
+  if (!task) return
+
+  const suivant = {
+    todo: 'in-progress',
+    'in-progress': 'done',
+    done: 'todo',
   }
 
-  const toggleTask = (id) => {
-    const task = tasks.find((t) => t.id === id)
-    if (task) {
-      updateTask({ ...task, status: task.status === 'done' ? 'todo' : 'done' })
-    }
-  }
+  updateTask({ ...task, status: suivant[task.status] })
+}
 
   return { tasks, addTask, updateTask, deleteTask, toggleTask }
 }

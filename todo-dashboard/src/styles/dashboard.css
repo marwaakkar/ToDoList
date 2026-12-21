@@ -151,9 +151,7 @@
   flex-shrink: 0;
 }
 
-.progress-ring {
-  transform: rotate(-90deg); /* Démarre à 12h */
-}
+
 
 .progress-ring-bg {
   fill: none;
