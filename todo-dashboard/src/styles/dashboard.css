@@ -1,0 +1,213 @@
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  flex-shrink: 0;
+  padding: 20px 16px;
+  background-color: var(--navy);
+  color: var(--bg);
+}
+
+.sidebar-header,
+.navbar,
+.navbar-left,
+.logo,
+.nav-link {
+  display: flex;
+  align-items: center;
+}
+
+.sidebar-header,
+.navbar {
+  justify-content: space-between;
+}
+
+.logo {
+  gap: 8px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--terracotta);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 24px;
+}
+
+.nav-link {
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  color: var(--bg);
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background-color: rgba(245, 245, 245, 0.12);
+}
+
+.nav-link.active {
+  background-color: var(--terracotta);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.layout-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.navbar {
+  padding: 10px 24px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-left {
+  gap: 12px;
+}
+
+.main {
+  padding: 15px;
+}
+
+.icon-button {
+  padding: 6px;
+  background: none;
+  border: none;
+  border-radius: 8px;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(17, 21, 28, 0.55);
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.25s, visibility 0.25s;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .mobile-only {
+    display: inline-flex;
+  }
+}
+/* .page-title {
+  margin-bottom: 20px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ink);
+} */
+
+.dashboard-overview {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Carte du cercle de progression */
+.progress-card-modern {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.progress-ring-wrapper {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  flex-shrink: 0;
+}
+
+.progress-ring {
+  transform: rotate(-90deg); /* Démarre à 12h */
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: #E0E7FF;
+  stroke-width: 12;
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke: var(--terracotta); /* #6366F1 */
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.progress-ring-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-ring-label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--slate);
+  line-height: 1.35;
+}
+
+/* Grille des 5 cartes KPI */
+.stats-grid-modern {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Responsive mobile/tablette */
+@media (max-width: 1024px) {
+  .dashboard-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid-modern {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .stats-grid-modern {
+    grid-template-columns: 1fr;
+  }
+}

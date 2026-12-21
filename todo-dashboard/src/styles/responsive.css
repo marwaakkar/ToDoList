@@ -1,0 +1,92 @@
+:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: 2px;
+}
+
+.sidebar :focus-visible {
+  outline-color: var(--terracotta);
+}
+
+.task-card {
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.task-card h3,
+.task-description {
+  overflow-wrap: anywhere;
+}
+
+.icon-button:hover {
+  background-color: var(--soft);
+}
+
+.sidebar .icon-button:hover {
+  background-color: rgba(245, 245, 245, 0.15);
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  gap: 12px;
+}
+
+/* Ordinateur */
+@media (min-width: 769px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .navbar,
+  .main {
+    padding: 14px;
+  }
+
+  .page-title {
+    font-size: 1.75rem;
+  }
+
+  .progress-card {
+    flex-basis: 100%;
+  }
+
+  .board,
+  .task-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Filtres : une seule ligne qui défile horizontalement */
+  .filter-bar {
+    flex-wrap: nowrap;
+    padding-bottom: 6px;
+    overflow-x: auto;
+  }
+
+  .filter-bar > * {
+    flex-shrink: 0;
+  }
+
+  .search-box input,
+  .filter-chip select,
+  .task-form input,
+  .task-form select,
+  .task-form textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
